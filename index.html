@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://klaarahuima.github.io/preview.png">
     <meta property="og:type" content="website">
  
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
@@ -188,7 +188,15 @@
                 dots.forEach(function (d, j) { d.classList.toggle('active', i === j); });
                 prev.disabled = i === 0;
                 next.disabled = i === slides.length - 1;
+                // Fit the carousel height to the visible project
+                track.style.height = slides[i].offsetHeight + 'px';
             }
+
+            // Recompute once images have loaded (they change the card height)
+            track.querySelectorAll('img').forEach(function (img) {
+                img.addEventListener('load', update);
+                img.addEventListener('error', function () { setTimeout(update, 0); });
+            });
 
             prev.addEventListener('click', function () { goTo(current() - 1); });
             next.addEventListener('click', function () { goTo(current() + 1); });
