@@ -41,16 +41,29 @@ header h1 {
 }
 
 header p {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     color: var(--text-light);
-    margin-bottom: 20px;
+    margin-bottom: 8px;
+}
+
+header p.tagline {
+    font-size: 1.25rem;
+    color: var(--text-main);
+}
+
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
 }
 
 .social-links a {
     color: var(--text-main);
     text-decoration: none;
     font-weight: 500;
-    margin: 0 10px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -61,7 +74,7 @@ header p {
 }
 
 /* Sections */
-main {
+main.container {
     padding: 50px 20px;
 }
 
@@ -82,6 +95,10 @@ h2 {
     margin-bottom: 40px;
 }
 
+.section-block p {
+    color: var(--text-light);
+}
+
 /* Grid & Cards */
 .grid {
     display: grid;
@@ -100,21 +117,50 @@ h2 {
     flex-direction: column;
 }
 
+.card-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 15px;
+}
+
+.card-img-contain {
+    object-fit: contain;
+    background: #ffffff;
+}
+
 .card h3 {
     margin-bottom: 2px;
 }
 
-/* New Subtitle styling */
 .subtitle {
     color: var(--text-light);
     font-size: 0.9rem;
     margin-bottom: 15px;
 }
 
-.card p:not(.subtitle) {
+.card p:not(.subtitle):not(.tags) {
     color: var(--text-light);
-    margin-bottom: 20px;
-    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+/* Push tags and buttons to the bottom of each card */
+.card .tags,
+.card .card-links {
+    margin-top: auto;
+}
+
+.card .tags + .card-links {
+    margin-top: 0;
+}
+
+.tags {
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-bottom: 15px;
 }
 
 /* Buttons */
@@ -136,41 +182,17 @@ h2 {
     background-color: #e5e7eb;
 }
 
+.social-links a.primary-btn,
 .primary-btn {
     background-color: var(--primary-color);
     color: white;
+    margin: 0;
 }
 
+.social-links a.primary-btn:hover,
 .primary-btn:hover {
     background-color: #1d4ed8;
-}
-
-/* Files Section */
-.file-links {
-    display: flex;
-    gap: 15px;
-    margin-top: 20px;
-    flex-wrap: wrap;
-}
-
-.file-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-    text-decoration: none;
-    border-radius: 6px;
-    font-weight: 500;
-    transition: all 0.2s;
-}
-
-.file-btn:hover {
-    border-color: var(--primary-color);
-    color: var(--primary-color);
-    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+    color: white;
 }
 
 /* Footer */
