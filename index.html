@@ -3,105 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Klaara Huima: statistics, machine learning and graph theory projects, with interactive demos, code and reports.">
+    <meta name="description" content="Portfolio of Klaara Huima: applied mathematics, machine learning and software development, with interactive demos, code and reports.">
     <title>Klaara Huima | Portfolio</title>
+ 
+    <!-- Link preview (LinkedIn, Slack, etc.) -->
+    <meta property="og:title" content="Klaara Huima | Portfolio">
+    <meta property="og:description" content="Applied mathematics & machine learning.">
+    <meta property="og:url" content="https://klaarahuima.github.io/">
+    <meta property="og:image" content="https://klaarahuima.github.io/preview.png">
+    <meta property="og:type" content="website">
+ 
     <link rel="stylesheet" href="style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-
+ 
     <header>
         <div class="container header-content">
             <h1>Klaara Huima</h1>
-            <p>Statistics, Machine Learning and Graph theory.</p>
-            <p>Student and entrepreneur.</p>
-            <p>Studying at Sorbonne Université and Ecole Polytechnique. Looking for a 6-month internship from April 2027.</p>
+            <p class="tagline">Applied mathematics &amp; machine learning.</p>
+            <p>MSc Statistics, Machine Learning &amp; Algorithms at Sorbonne Université · BSc Maths &amp; Computer Science at École Polytechnique.<br>
+               Seeking a 6-month end-of-studies internship from April 2027.</p>
             <div class="social-links">
+                <a href="CV portfolio.pdf" class="btn primary-btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf"></i> CV</a>
                 <a href="https://github.com/klaarahuima" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
                 <a href="https://www.linkedin.com/in/klaarahuima/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
                 <a href="mailto:klaara.huima@gmail.com"><i class="fas fa-envelope"></i> Email</a>
             </div>
         </div>
     </header>
-
+ 
     <main class="container">
-
+ 
         <!-- Projects Section -->
         <section id="projects">
-            <h2>Projects</h2>
+            <h2>Research &amp; Projects</h2>
             <div class="grid">
-
+ 
                 <!-- Project 1: Bachelor thesis -->
                 <div class="card">
-                    <h3>Spectral Embedding of Random Graphs</h3>
-                    <p class="subtitle"><em>Bachelor thesis · École Polytechnique &amp; Dalhousie University (Canada).</em></p>
-                    <p> Simulation of random graphs and a study of their optimal visualisation in two dimensions.</p>
-                    <p>The demo lets you explore the visualisation of random graphs with different sizes and model parameters.</p>
+                    <img src="thesis-embedding.png" alt="Laplacian embeddings of random graphs with different edge removal probabilities" class="card-img card-img-contain" onerror="this.style.display='none'">
+                    <h3>Spectral Embeddings of Random Graphs</h3>
+                    <p class="subtitle"><em>Bachelor thesis · École Polytechnique &amp; Dalhousie University (Canada)</em></p>
+                    <p>I studied how well spectral embeddings of random graphs hold up when the graph is randomly perturbed. I showed empirically that the latent ordering of the vertices is recovered with vanishing error as graphs grow, including when edge density is non-uniform.</p>
+                    <p>In the interactive demo, you can choose the parameters of a random graph, see its embedding, and watch the structure break down as the graph becomes less uniform.</p>
+                    <p class="tags">Spectral graph theory · Monte Carlo · Python (NetworkX, SciPy)</p>
                     <div class="card-links">
                         <a href="https://spectral-embedding-research.onrender.com/" class="btn" target="_blank" rel="noopener noreferrer">Demo</a>
                         <a href="https://github.com/klaarahuima/Spectral-embedding-research" class="btn" target="_blank" rel="noopener noreferrer">Code</a>
                         <a href="thesis.pdf" class="btn" target="_blank" rel="noopener noreferrer">Read Thesis</a>
                     </div>
                 </div>
-
-                <!-- Project 2: Machine Learning (personal project) -->
+ 
+                <!-- Project 2: Spectral methods vs autoencoders -->
                 <div class="card">
-                    <h3>Spectral Methods vs. Autoencoders</h3>
-                    <p class="subtitle"><em>Independent project · PyTorch, Neural Networks</em></p>
-                    <p> Comparison of two methods (unsupervised learning and spectral method) for recovering a rotating pattern in a dataset of images (COIL-20).</p>
-                    <p> Development of an end-to-end image generator with PyTorch. </p>
+                    <img src="coil20-embedding.png" alt="COIL-20 embedding labelled by rotation angle" class="card-img" onerror="this.style.display='none'">
+                    <h3>Generating Unseen Views of 3-D Objects</h3>
+                    <p class="subtitle"><em>Independent project · PyTorch</em></p>
+                    <p>Can a computer picture an object from an angle it has never seen? Using COIL-20, a dataset of 20 objects photographed as they rotate a full turn, I compared 11 methods for generating these unseen views, from neural networks (autoencoders, VAEs) to a mathematical approach based on graphs (spectral embeddings).</p>
+                    <p>With enough photos, the graph-based method recovered each object's rotation angle exactly.</p>
+                    <p>The interactive demo lets you watch the objects rotate through angles generated by the model.</p>
+                    <p class="tags">Representation learning · Generative models · Benchmarking</p>
                     <div class="card-links">
+                        <!-- TODO: replace DEMO_URL with the link to the COIL-20 demo -->
+                        <a href="DEMO_URL" class="btn" target="_blank" rel="noopener noreferrer">Demo</a>
                         <a href="https://github.com/klaarahuima/Manifold-Project" class="btn" target="_blank" rel="noopener noreferrer">Code</a>
                     </div>
                 </div>
-
+ 
+                <!-- Project 3: Parkinson's competition -->
+                <div class="card">
+                    <h3>Predicting Parkinson's Disease Progression</h3>
+                    <p class="subtitle"><em>Data science competition · Paris Brain Institute</em></p>
+                    <p>Predicting a motor severity score from irregularly sampled clinical time series with missing values. I engineered features, benchmarked Gradient Boosting models with patient-grouped cross-validation to prevent data leakage, and reduced the mean squared error from 227 (benchmark) to 11.69.</p>
+                    <p class="tags">Time series · Gradient Boosting · Model validation</p>
+                </div>
+ 
             </div>
         </section>
-
+ 
         <!-- Entrepreneurship Section -->
         <section id="entrepreneurship">
             <h2>Entrepreneurship</h2>
             <div class="grid">
-
+ 
                 <!-- Company Intro -->
                 <div class="card">
                     <h3>Huima Generation</h3>
-                    <p class="subtitle"><em>Co-founded in 2023</em></p>
-                    <p> Huima Generation is a marketing and production agency of large-scale events (1500+ participants) with 4 ongoing partnerships, 15+ organised events and 12 delivered custom web platforms for our clients. </p>
+                    <p class="subtitle"><em>Co-founder &amp; CTO · since 2023</em></p>
+                    <p>A marketing and production agency for large-scale events (1,500+ participants), with 4 ongoing partnerships and 15+ events organised. As co-founder and CTO, I build the company's software, including 12 custom web platforms delivered to our clients.</p>
                     <div class="card-links">
                         <a href="https://huimageneration.com" target="_blank" rel="noopener noreferrer" class="btn">Homepage</a>
-                    </div>                
+                    </div>
                 </div>
-
+ 
                 <!-- Compis SaaS -->
                 <div class="card">
+                    <img src="compis.png" alt="Screenshot of the Compis web app" class="card-img" onerror="this.style.display='none'">
                     <h3>Compis</h3>
                     <p class="subtitle"><em>SaaS product by Huima Generation</em></p>
-                    <p>A web app that takes the manual work out of running dance competitions. It imports registrations from online stores, collects music files through personal participant portals, builds the schedule, and shares key information about the competition at once glance. Currently deployed and in use for 3 competitions.</p>
+                    <p>A web app that takes the manual work out of running dance competitions. It imports registrations from online stores, collects music files through personal participant portals, builds the schedule, and shares key information about the competition at a glance. Deployed for 3 competitions, serving 4,500 users.</p>
                     <div class="card-links">
                         <a href="https://compis.huimageneration.com" target="_blank" rel="noopener noreferrer" class="btn">Landing Page</a>
                     </div>
                 </div>
-
+ 
             </div>
         </section>
-
-        <!-- Files Section -->
-        <section id="files" class="section-block">
-            <h2>Files</h2>
-            <p>Download my CV.</p>
-            <div class="file-links">
-                <a href="CV portfolio.pdf" class="file-btn" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-file-pdf"></i> CV
-                </a>
-            </div>
+ 
+        <!-- Beyond work -->
+        <section id="beyond" class="section-block">
+            <h2>Beyond Work</h2>
+            <p>Eleven years of classical double bass training, including the Sibelius Youth Academy in Helsinki. Finnish, fluent in English and French.</p>
         </section>
-
+ 
     </main>
-
+ 
     <footer>
         <p>&copy; 2026 Klaara Huima.</p>
     </footer>
-
+ 
 </body>
 </html>
