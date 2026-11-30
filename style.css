@@ -213,21 +213,19 @@ h2 {
 }
 
 .card-img {
-    flex: 0 0 48%;
-    width: 48%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    /* Keep each image's own proportions, aligned to the left, with no empty bands */
+    flex: 0 1 auto;
+    width: auto;
+    height: auto;
+    max-width: 48%;
+    max-height: 320px;
     border-radius: 6px;
     border: 1px solid var(--border-color);
 }
 
-.card-img-contain {
-    object-fit: contain;
-    background: #ffffff;
-}
-
 .card-text {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .card-text p:not(.tags) {
@@ -248,8 +246,7 @@ h2 {
         gap: 18px;
     }
     .card-img {
-        width: 100%;
-        flex-basis: auto;
+        max-width: 100%;
     }
 }
 
