@@ -1,7 +1,8 @@
 :root {
-    --primary-color: #2563eb;
+    --accent: #1f2937;
     --text-main: #1f2937;
     --text-light: #4b5563;
+    --text-muted: #6b7280;
     --bg-color: #f9fafb;
     --card-bg: #ffffff;
     --border-color: #e5e7eb;
@@ -43,21 +44,26 @@ header h1 {
 header p {
     font-size: 1.05rem;
     color: var(--text-light);
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
 header p.tagline {
     font-size: 1.25rem;
     color: var(--text-main);
+    margin-bottom: 16px;
+}
+
+header p.seeking {
+    margin-top: 16px;
 }
 
 .social-links {
-    margin-top: 20px;
+    margin-top: 32px;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px 20px;
+    gap: 10px 28px;
 }
 
 .social-links a {
@@ -66,23 +72,29 @@ header p.tagline {
     font-weight: 500;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
 }
 
 .social-links a:hover {
-    color: var(--primary-color);
+    color: var(--text-muted);
+    text-decoration: underline;
 }
 
 /* Sections */
 main.container {
-    padding: 50px 20px;
+    padding-top: 70px;
+    padding-bottom: 50px;
+}
+
+section {
+    margin-bottom: 20px;
 }
 
 h2 {
     font-size: 1.8rem;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     color: var(--text-main);
-    border-bottom: 2px solid var(--primary-color);
+    border-bottom: 2px solid var(--accent);
     display: inline-block;
     padding-bottom: 5px;
 }
@@ -91,7 +103,7 @@ h2 {
     background: var(--card-bg);
     padding: 30px;
     border-radius: 8px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
     margin-bottom: 40px;
 }
 
@@ -99,12 +111,18 @@ h2 {
     color: var(--text-light);
 }
 
-/* Grid & Cards */
+/* Grid & Cards: at most two columns, one on small screens */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
     margin-bottom: 40px;
+}
+
+@media (max-width: 760px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .card {
@@ -117,13 +135,23 @@ h2 {
     flex-direction: column;
 }
 
+.card h3 {
+    margin-bottom: 2px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
 .card-img {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 6px;
     border: 1px solid var(--border-color);
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 .card-img-contain {
@@ -131,18 +159,15 @@ h2 {
     background: #ffffff;
 }
 
-.card h3 {
-    margin-bottom: 2px;
-}
-
-.subtitle {
+.card p:not(.subtitle):not(.tags) {
     color: var(--text-light);
-    font-size: 0.9rem;
     margin-bottom: 15px;
 }
 
-.card p:not(.subtitle):not(.tags) {
-    color: var(--text-light);
+.tags {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
     margin-bottom: 15px;
 }
 
@@ -154,13 +179,6 @@ h2 {
 
 .card .tags + .card-links {
     margin-top: 0;
-}
-
-.tags {
-    font-size: 0.85rem;
-    color: var(--primary-color);
-    font-weight: 500;
-    margin-bottom: 15px;
 }
 
 /* Buttons */
@@ -182,24 +200,11 @@ h2 {
     background-color: #e5e7eb;
 }
 
-.social-links a.primary-btn,
-.primary-btn {
-    background-color: var(--primary-color);
-    color: white;
-    margin: 0;
-}
-
-.social-links a.primary-btn:hover,
-.primary-btn:hover {
-    background-color: #1d4ed8;
-    color: white;
-}
-
 /* Footer */
 footer {
     text-align: center;
     padding: 30px;
-    color: var(--text-light);
+    color: var(--text-muted);
     border-top: 1px solid var(--border-color);
     margin-top: 40px;
 }
